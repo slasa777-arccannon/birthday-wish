@@ -204,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 4600);
     }
 
+
     function delay(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
@@ -215,11 +216,12 @@ document.addEventListener('DOMContentLoaded', () => {
             startAnimationSequence();
         }, 800);
     });
+    // Automatically start blooming when the page is opened
+    triggerOverlay.classList.add('fade-out');
+    setTimeout(() => {
+        startAnimationSequence();
+    }, 800);
     createSepals();
     createPetals();
-
-    setTimeout(() => {
-        startCardLoader();
-    }, 400);
 
 });

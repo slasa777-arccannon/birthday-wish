@@ -101,11 +101,12 @@ export function ButterflyHearts({ onContinue }: ButterflyHeartsProps) {
   const [showHint, setShowHint] = useState(false)
 
   useEffect(() => {
-    const showT = setTimeout(() => setShowHint(true), reduced ? 200 : 4200)
-    const advanceT = setTimeout(onContinue, reduced ? 600 : 9000)
+    const showT = setTimeout(
+      () => setShowHint(true),
+      reduced ? 200 : 4200,
+    )
     return () => {
       clearTimeout(showT)
-      clearTimeout(advanceT)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced])
@@ -579,9 +580,6 @@ export function ButterflyHearts({ onContinue }: ButterflyHeartsProps) {
     <section
       className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center"
       aria-label="Two butterflies find each other"
-      role="button"
-      tabIndex={0}
-      onClick={onContinue}
     >
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
@@ -604,26 +602,11 @@ export function ButterflyHearts({ onContinue }: ButterflyHeartsProps) {
       </motion.div>
 
       <div className="relative z-10 mt-auto pt-10">
-        <AnimatePresence mode="wait">
-          {showHint ? (
-            <motion.div
-              key="next"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
+        <AnimatePresence>
+          {showHint && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <SceneButton label="Keep going" onClick={onContinue} />
             </motion.div>
-          ) : (
-            <motion.p
-              key="hint"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="text-xs tracking-widest text-warm-white/50 uppercase"
-            >
-              Tap anywhere to continue
-            </motion.p>
           )}
         </AnimatePresence>
       </div>
