@@ -44,7 +44,6 @@ export type SceneId =
   | 'loader'
   | 'intro'
   | 'reveal'
-  | 'rosebloom'
   | 'memories'
   | 'timetree'
   | 'hearts'

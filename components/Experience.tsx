@@ -9,7 +9,6 @@ import { AudioController } from '@/components/AudioController'
 import { Loader } from '@/components/Loader'
 import { IntroScreen } from '@/components/IntroScreen'
 import { BirthdayReveal } from '@/components/BirthdayReveal'
-import { RoseBloom } from '@/components/RoseBloom'
 import { MemoryTimeline } from '@/components/MemoryTimeline'
 import { TimerTreeScene } from '@/components/TimerTreeScene'
 import { BloomingNightGarden } from '@/components/BloomingNightGarden'
@@ -21,10 +20,9 @@ const ORDER: SceneId[] = [
   'loader',
   'intro',
   'reveal',
-  'rosebloom',
+  'hearts',
   'memories',
   'timetree',
-  'hearts',
   'surprises',
   'letter',
   'final',
@@ -35,7 +33,6 @@ const SCENE_TUNING: Record<SceneId, { volume: number; intensity: number; hearts:
   loader: { volume: 0, intensity: 0.6, hearts: 0, stars: 30 },
   intro: { volume: 0.35, intensity: 1, hearts: 14, stars: 46 },
   reveal: { volume: 0.55, intensity: 1.1, hearts: 12, stars: 40 },
-  rosebloom: { volume: 0.45, intensity: 0.7, hearts: 4, stars: 34 },
   memories: { volume: 0.45, intensity: 0.9, hearts: 8, stars: 36 },
   timetree: { volume: 0.42, intensity: 0.8, hearts: 6, stars: 34 },
   hearts: { volume: 0.45, intensity: 0.95, hearts: 6, stars: 36 },
@@ -108,7 +105,6 @@ export function Experience() {
             {scene === 'reveal' && (
               <BirthdayReveal onContinue={advance} onCandleOut={() => setCandleBoost(0.15)} />
             )}
-            {scene === 'rosebloom' && <RoseBloom onContinue={advance} />}
             {scene === 'memories' && <MemoryTimeline onContinue={advance} />}
             {scene === 'timetree' && <TimerTreeScene onContinue={advance} />}
             {scene === 'hearts' && <BloomingNightGarden onContinue={advance} />}
