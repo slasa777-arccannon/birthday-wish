@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-heading: 'Great Vibes', cursive;
+  --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* Core palette */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Romantic custom tokens */
+  --color-rose: var(--rose);
+  --color-lavender: var(--lavender);
+  --color-warm-white: var(--warm-white);
+  --color-rose-glow: var(--rose-glow);
+  --color-deep-1: var(--deep-1);
+  --color-deep-2: var(--deep-2);
+  --color-deep-3: var(--deep-3);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  /* Deep night romantic background gradient stops */
+  --deep-1: #120018;
+  --deep-2: #1b0a2a;
+  --deep-3: #2a1238;
+
+  /* Accents */
+  --rose: #ffb7d5;
+  --lavender: #cdb4ff;
+  --warm-white: #fff6f0;
+  --rose-glow: #ff8fbf;
+
+  --background: #120018;
+  --foreground: #fff6f0;
+  --card: #1b0a2a;
+  --card-foreground: #fff6f0;
+  --popover: #1b0a2a;
+  --popover-foreground: #fff6f0;
+  --primary: #ffb7d5;
+  --primary-foreground: #2a1238;
+  --secondary: #2a1238;
+  --secondary-foreground: #fff6f0;
+  --muted: #2a1238;
+  --muted-foreground: #cdb4ff;
+  --accent: #cdb4ff;
+  --accent-foreground: #2a1238;
+  --border: color-mix(in srgb, #cdb4ff 18%, transparent);
+  --input: color-mix(in srgb, #cdb4ff 18%, transparent);
+  --ring: #ff8fbf;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-body;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply text-foreground;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        var(--deep-3) 0%,
+        var(--deep-2) 45%,
+        var(--deep-1) 100%
+      );
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow:
+      0 0 14px color-mix(in srgb, var(--rose-glow) 60%, transparent),
+      0 0 30px color-mix(in srgb, var(--rose-glow) 30%, transparent);
+  }
+  .text-glow-soft {
+    text-shadow: 0 0 18px color-mix(in srgb, var(--lavender) 45%, transparent);
+  }
+  .glass {
+    background: color-mix(in srgb, var(--deep-3) 65%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in srgb, var(--lavender) 16%, transparent);
+  }
+}
